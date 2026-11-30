@@ -1188,22 +1188,32 @@ with gr.Blocks(
 
     # Existing trained-model prediction callback
     analyze_button.click(
-        fn=analyze_uploaded_or_pasted_log,
-        inputs=[pasted_input, file_input],
-        outputs=[output_table, summary_output]
-    )
+       fn=analyze_uploaded_or_pasted_log,
+       inputs=[
+         pasted_input,
+         file_input
+    ],
+    outputs=[
+        output_table,
+        summary_output,
+        stats_output,
+        class_counts_output
+    ]
+)
 
     # Clear input and previous results
     clear_button.click(
-        fn=lambda: ("", None, [], ""),
-        inputs=[],
-        outputs=[
-            pasted_input,
-            file_input,
-            output_table,
-            summary_output
-        ]
-    )
+      fn=lambda: ("", None, [], "", "", []),
+      inputs=[],
+      outputs=[
+         pasted_input,
+         file_input,
+         output_table,
+         summary_output,
+         stats_output,
+         class_counts_output
+    ]
+)
 
     with gr.Accordion(
         "About the classification system",
