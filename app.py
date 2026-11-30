@@ -1170,20 +1170,20 @@ with gr.Blocks(
         wrap=True
     )
   class_counts_output = gr.Dataframe(
-    headers=[
-        "Anomaly category",
-        "Count",
-        "Percentage",
-        "Type"
+        headers=[
+            "Anomaly category",
+            "Count",
+            "Percentage",
+            "Type"
     ],
-    datatype=[
-        "str",
-        "number",
-        "number",
-        "str"
+        datatype=[
+            "str",
+            "number",
+            "number",
+            "str"
     ],
-    label="Classification distribution",
-    interactive=False
+        label="Classification distribution",
+        interactive=False
 )
 
     # Existing trained-model prediction callback
