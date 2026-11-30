@@ -1169,7 +1169,7 @@ with gr.Blocks(
         interactive=False,
         wrap=True
     )
-  class_counts_output = gr.Dataframe(
+    class_counts_output = gr.Dataframe(
         headers=[
             "Anomaly category",
             "Count",
@@ -1193,11 +1193,11 @@ with gr.Blocks(
          pasted_input,
          file_input
     ],
-    outputs=[
-        output_table,
-        summary_output,
-        stats_output,
-        class_counts_output
+        outputs=[
+          output_table,
+          summary_output,
+          stats_output,
+          class_counts_output
     ]
 )
 
