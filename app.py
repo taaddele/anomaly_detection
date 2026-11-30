@@ -1147,7 +1147,9 @@ with gr.Blocks(
     summary_output = gr.Markdown(
         label="Analysis summary"
     )
-
+    stats_output = gr.HTML(
+        label="Analysis statistics"
+    )
     output_table = gr.Dataframe(
         headers=[
             "Input line #",
@@ -1167,6 +1169,22 @@ with gr.Blocks(
         interactive=False,
         wrap=True
     )
+  class_counts_output = gr.Dataframe(
+    headers=[
+        "Anomaly category",
+        "Count",
+        "Percentage",
+        "Type"
+    ],
+    datatype=[
+        "str",
+        "number",
+        "number",
+        "str"
+    ],
+    label="Classification distribution",
+    interactive=False
+)
 
     # Existing trained-model prediction callback
     analyze_button.click(
